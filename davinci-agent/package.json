@@ -20,6 +20,7 @@
     "@daytona/sdk": "^2.19.0",
     "@mastra/core": "1.91.0",
     "@mastra/daytona": "^0.11.8",
+    "@mastra/deployer-vercel": "^1.2.50",
     "@mastra/duckdb": "1.19.4",
     "@mastra/libsql": "1.35.1",
     "@mastra/mcp": "^2.13.2",
