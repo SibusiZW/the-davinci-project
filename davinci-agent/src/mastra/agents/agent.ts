@@ -1,6 +1,15 @@
 import { Agent } from "@mastra/core/agent";
 import { Memory } from "@mastra/memory";
 import { davinciMcpClient } from "../mcp/davinci-mcp-client";
+import { Workspace } from "@mastra/core/workspace";
+import { DaytonaSandbox } from "@mastra/daytona";
+
+const daytonaWorkspace = new Workspace({
+  sandbox: new DaytonaSandbox({
+    language: 'python',
+    timeout: 120_000
+  })
+})
 
 export const davinciAgent = new Agent({
   id: 'davinci-agent',
@@ -29,6 +38,7 @@ export const davinciAgent = new Agent({
     - **Firecrawl:** Search, scrape, and research websites, news, and online information.
     - **GitHub:** Explore repositories, source code, libraries, and developer resources.
     - **Microsoft Learn:** Retrieve authoritative Microsoft documentation and technical guidance.
+    - **Daytona Sandbox Workspace** A workspace to run Python code, store files and perform calculations to tackle specific questions
 
     Use the most relevant tool when necessary. Prioritize reliable sources and never fabricate research or citations.
 
@@ -55,5 +65,6 @@ export const davinciAgent = new Agent({
     }
   ],
   memory: new Memory({}),
-  tools: await davinciMcpClient.listTools()
+  tools: await davinciMcpClient.listTools(),
+  workspace: daytonaWorkspace
 })
