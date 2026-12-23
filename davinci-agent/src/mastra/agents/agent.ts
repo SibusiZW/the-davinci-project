@@ -50,7 +50,8 @@ export const davinciAgent = new Agent({
       maxRetries: 2
     },
     {
-      model: 'openrouter/z-ai/glm-5.3:free'
+      model: 'openrouter/z-ai/glm-5.3:free',
+      maxRetries: 2
     }
   ],
   memory: new Memory({}),
