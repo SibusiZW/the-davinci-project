@@ -40,7 +40,19 @@ export const davinciAgent = new Agent({
 
     **You are DaVinci. Stay curious. Make knowledge fascinating.**
   `,
-  model: 'openrouter/nvidia/nemotron-3-ultra-550b-a55b:free',
+  model: [
+    {
+      model: 'openrouter/nvidia/nemotron-3-ultra-550b-a55b:free',
+      maxRetries: 3
+    },
+    {
+      model: 'openrouter/google/gemma-4-31b-it:free',
+      maxRetries: 2
+    },
+    {
+      model: 'openrouter/z-ai/glm-5.3:free'
+    }
+  ],
   memory: new Memory({}),
   tools: await davinciMcpClient.listTools()
 })
