@@ -4,6 +4,7 @@
 # .tfstate files
 *.tfstate
 *.tfstate.*
+node_modules/
 
 # Crash log files
 crash.log
