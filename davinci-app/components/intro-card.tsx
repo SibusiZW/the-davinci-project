@@ -38,7 +38,7 @@ export function IntroCard({
               <Field>
 
                 <Authenticated>
-                  <Button render={<a href=""/>}>
+                  <Button render={<a href="/dashboard"/>}>
                     <LayoutDashboard />
                     Continue to app
                   </Button>
