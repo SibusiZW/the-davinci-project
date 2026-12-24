@@ -30,7 +30,7 @@ export default function PromptInput() {
           <InputGroupTextarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask the agent to change your code..."
+            placeholder="Ask me anything..."
             className="p-3"
           />
           <InputGroupAddon align="block-end">
