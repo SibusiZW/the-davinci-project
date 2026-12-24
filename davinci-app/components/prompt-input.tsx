@@ -3,7 +3,7 @@
 import * as React from "react"
 import {
   ArrowUpIcon,
-  PlusIcon,
+  Loader2,
 } from "lucide-react"
 
 import {
@@ -12,13 +12,13 @@ import {
   InputGroupButton,
   InputGroupTextarea,
 } from "@/components/ui/input-group"
-
+import { useState } from "react";
 
 export default function PromptInput() {
-  const [input, setInput] = React.useState("")
+  const [input, setInput] = useState("")
+  const [loading, setLoading] = useState(false);
 
-
-  function onSubmit(e: React.SubmitEvent) {
+  async function onSubmit(e: React.SubmitEvent) {
     e.preventDefault();
   }
 
@@ -39,10 +39,10 @@ export default function PromptInput() {
               size="icon-sm"
               variant="default"
               className="rounded-full"
-              disabled={input.trim() === ""}
+              disabled={input.trim() === "" || loading}
               aria-label="Send"
             >
-              <ArrowUpIcon />
+              {loading ? <Loader2 className="animate-spin"/> : <ArrowUpIcon />}
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
