@@ -8,13 +8,17 @@
  * @module
  */
 
+import type * as ai from "../ai.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  ai: typeof ai;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.
