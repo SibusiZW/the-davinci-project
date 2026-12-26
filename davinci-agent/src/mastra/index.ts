@@ -10,5 +10,10 @@ export const mastra = new Mastra({
     url: process.env.TURSO_DATABASE_URL!,
     authToken: process.env.TURSO_AUTH_TOKEN!,
   }),
-  deployer: new VercelDeployer()
+  server: {
+    port: 4111,
+    timeout: 300_000,
+    drainTimeout: 60_000
+  },
+  deployer: new VercelDeployer({ maxDuration: 600 }),
 })
