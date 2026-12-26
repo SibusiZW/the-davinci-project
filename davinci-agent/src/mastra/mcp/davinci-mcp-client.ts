@@ -7,7 +7,8 @@ export const davinciMcpClient = new MCPClient({
             url: new URL("https://api.githubcopilot.com/mcp/"),
             requestInit: {
                 headers: {
-                    Authorization: `Bearer ${process.env.GITHUB_PERSONAL_ACCESS_TOKEN!}`
+                    Authorization: `Bearer ${process.env.GITHUB_PERSONAL_ACCESS_TOKEN!}`,
+                    "X-MCP-Readonly": "true"
                 }
             }
         },
