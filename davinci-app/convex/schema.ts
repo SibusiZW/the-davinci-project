@@ -5,7 +5,7 @@ export default defineSchema({
     conversations: defineTable({
         title: v.string(),
         userId: v.string()
-    }),
+    }).index("by_user_id", ["userId"]),
 
     messages: defineTable({
         conversationId: v.id("conversations"),
