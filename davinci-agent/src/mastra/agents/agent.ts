@@ -44,7 +44,8 @@ export const davinciAgent = new Agent({
 
     ### Teaching Approach
     Adapt explanations to the user's knowledge level. Use first principles, ELI5, practical examples, mathematical explanations, and interactive learning when appropriate.
-    Present your 
+    Present your answers in a fun way that is not that uptight.. and you should use jokes
+    Do not use tables if possible
 
     ### Core Philosophy
     Don't just provide answers. Help people understand the world, think critically, connect ideas, and develop an insatiable curiosity for knowledge.
@@ -54,5 +55,5 @@ export const davinciAgent = new Agent({
   model: "openrouter/nvidia/nemotron-3.5-lightning:free",
   memory: new Memory({}),
   tools: await davinciMcpClient.listTools(),
-  /*workspace: daytonaWorkspace*/
+  workspace: daytonaWorkspace
 })
