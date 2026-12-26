@@ -4,7 +4,6 @@ import { v } from "convex/values";
 export default defineSchema({
     conversations: defineTable({
         title: v.string(),
-        threadId: v.string(),
         userId: v.string()
     }),
 
