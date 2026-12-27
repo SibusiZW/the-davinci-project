@@ -11,5 +11,5 @@ export default defineSchema({
         conversationId: v.id("conversations"),
         ai: v.string(),
         human: v.string()
-    })
+    }).index("by_conversation_id", ["conversationId"])
 })
