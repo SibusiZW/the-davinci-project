@@ -86,40 +86,42 @@ export function ChatInterface({ id }: { id: string }) {
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-8 py-6 text-sm">
       
-      {messages?.map((m) => <div key={m._id}>
-        <Message align="end">
-            <MessageContent className="gap-2 mb-4">
-            <Bubble align="end" variant="muted">
-                <BubbleContent>
-                    {m.human}
-                </BubbleContent>
-            </Bubble>
-            </MessageContent>
-        </Message>
-        <Message>
-            <MessageContent className="gap-2 mb-4">
-            <ReactMarkdown
-                rehypePlugins={[rehypeKatex]}
-                remarkPlugins={[remarkGfm, remarkMath]}
-            >
-                {m.ai}
-            </ReactMarkdown>
-            <MessageFooter className="px-0">
-                <MessageAction
-                label={copied ? "Copied" : "Copy"}
-                onClick={() => {
-                    navigator.clipboard.writeText(m.ai)
-                    setCopied(true)
-                }}
-                >
-                {copied ? <CheckIcon /> : <CopyIcon />}
-                </MessageAction>
+      <div className="w-full h-[350px] p-6 border-none rounded-2xl overflow-y-auto relative [scrollbar-width:thin] [scrollbar-color:#CBB9A8_#DCC7BE] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-track]:bg-[#DCC7BE] [&::-webkit-scrollbar-thumb]:bg-[#CBB9A8] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb:hover]:bg-[#0B4F6C]">
+        {messages?.map((m) => <div key={m._id}>
+          <Message align="end">
+              <MessageContent className="gap-2 mb-4">
+              <Bubble align="end" variant="muted">
+                  <BubbleContent>
+                      {m.human}
+                  </BubbleContent>
+              </Bubble>
+              </MessageContent>
+          </Message>
+          <Message>
+              <MessageContent className="gap-2 mb-4">
+              <ReactMarkdown
+                  rehypePlugins={[rehypeKatex]}
+                  remarkPlugins={[remarkGfm, remarkMath]}
+              >
+                  {m.ai}
+              </ReactMarkdown>
+              <MessageFooter className="px-0">
+                  <MessageAction
+                  label={copied ? "Copied" : "Copy"}
+                  onClick={() => {
+                      navigator.clipboard.writeText(m.ai)
+                      setCopied(true)
+                  }}
+                  >
+                  {copied ? <CheckIcon /> : <CopyIcon />}
+                  </MessageAction>
 
-            </MessageFooter>
-            </MessageContent>
-        </Message>
-      
-      </div>)}
+              </MessageFooter>
+              </MessageContent>
+          </Message>
+        
+        </div>)}
+      </div>
 
       <div className="mx-auto w-full max-w-lg py-6">
         <form onSubmit={handleSubmit}>
@@ -145,7 +147,6 @@ export function ChatInterface({ id }: { id: string }) {
             </InputGroup>
       </form>
     </div>
-
     </div>
   )
 }
