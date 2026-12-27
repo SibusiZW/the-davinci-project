@@ -10,7 +10,7 @@ export const generateAgentResponse = action({
     handler: async (ctx, args) => {
         const user = await ctx.auth.getUserIdentity();
 
-        const { data } = await axios.post(`${process.env.MASTRA_AGENT_URL!}/api/agents/davinci-agent/generate`, {
+        const { data, status } = await axios.post(`${process.env.MASTRA_AGENT_URL!}/api/agents/davinci-agent/generate`, {
             messages: args.prompt,
             memory: {
                 thread: args.threadId,
@@ -18,6 +18,9 @@ export const generateAgentResponse = action({
             }
         });
 
-        return data.text as string;
+        return {
+            res: data.text as string,
+            statusCode: status
+        }
     }
 })

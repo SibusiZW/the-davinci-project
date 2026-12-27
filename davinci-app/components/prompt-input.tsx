@@ -16,6 +16,7 @@ import { useState } from "react";
 import { useAction, useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { useRouter } from "next/navigation";
+import { toast } from "./ui/toast";
 
 export default function PromptInput() {
   const [input, setInput] = useState("")
@@ -29,11 +30,23 @@ export default function PromptInput() {
     e.preventDefault();
 
     setLoading(true);
+    
     const conversationId = await createConversation({ title: input });
-    const aiRes = await generateAgentResponse({ prompt: input, threadId: conversationId });
-    await createMessage({ conversationId: conversationId, aiMessage: aiRes, humanMessage: input });
-    setLoading(false);
-    router.push(`/dashboard/${conversationId}`)
+    const { res, statusCode } = await generateAgentResponse({ prompt: input, threadId: conversationId });
+    
+    if (statusCode === 200) {
+      await createMessage({ conversationId: conversationId, aiMessage: res, humanMessage: input });
+      setLoading(false);
+      router.push(`/dashboard/${conversationId}`)
+    } else {
+      toast.add({
+        type: "error",
+        description: "Could not create chat"
+      });
+
+      return
+    }
+
   }
 
 

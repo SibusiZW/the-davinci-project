@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/tooltip"
 import { useQuery, useAction, useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
+import { toast } from "./ui/toast";
 
 const reply = `Install Dialog, then open it from the gear button in \`site-header.tsx\`.
 
@@ -61,8 +62,22 @@ export function ChatInterface({ id }: { id: string }) {
   async function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault();
     setLoading(true);
-    const aiRes = await generateAgentResponse({ prompt: input, threadId: id });
-    await createMessage({ conversationId: id, aiMessage: aiRes, humanMessage: input });
+    const { res, statusCode } = await generateAgentResponse({ prompt: input, threadId: id });
+
+    if (statusCode === 200) {
+      await createMessage({ conversationId: id, aiMessage: res, humanMessage: input });
+      toast.add({
+        type: "success",
+        description: "response is ready"
+      })
+    } else {
+      toast.add({
+        type: "error",
+        description: "Could not send message"
+      });
+
+      return
+    }
     setLoading(false);
     setInput("");
     
