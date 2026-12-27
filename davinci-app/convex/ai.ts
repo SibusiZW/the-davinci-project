@@ -18,6 +18,6 @@ export const generateAgentResponse = action({
             }
         });
 
-        return data;
+        return data.text as string;
     }
 })
