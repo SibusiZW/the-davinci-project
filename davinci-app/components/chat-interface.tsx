@@ -64,6 +64,7 @@ export function ChatInterface({ id }: { id: string }) {
     const aiRes = await generateAgentResponse({ prompt: input, threadId: id });
     await createMessage({ conversationId: id, aiMessage: aiRes, humanMessage: input });
     setLoading(false);
+    setInput("");
     
   }
 
