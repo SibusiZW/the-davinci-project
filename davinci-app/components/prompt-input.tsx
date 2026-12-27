@@ -15,6 +15,7 @@ import {
 import { useState } from "react";
 import { useAction, useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
+import { useRouter } from "next/navigation";
 
 export default function PromptInput() {
   const [input, setInput] = useState("")
@@ -22,6 +23,7 @@ export default function PromptInput() {
   const createConversation = useMutation(api.conversations.createConversation);
   const generateAgentResponse = useAction(api.ai.generateAgentResponse);
   const createMessage = useMutation(api.messages.createMessage);
+  const router = useRouter();
 
   async function onSubmit(e: React.SubmitEvent) {
     e.preventDefault();
@@ -31,6 +33,7 @@ export default function PromptInput() {
     const aiRes = await generateAgentResponse({ prompt: input, threadId: conversationId });
     await createMessage({ conversationId: conversationId, aiMessage: aiRes, humanMessage: input });
     setLoading(false);
+    router.push(`/dashboard/${conversationId}`)
   }
 
 
