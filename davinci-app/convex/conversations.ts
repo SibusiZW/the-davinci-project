@@ -28,4 +28,14 @@ export const fetchConversations = query({
         .withIndex("by_user_id", q => q.eq("userId", userId))
         .collect();
     }
-})
+});
+
+export const deleteConversation = mutation({
+    args: {
+        id: v.id("conversations")
+    },
+
+    handler: async (ctx, args) => {
+        await ctx.db.delete("conversations", args.id);
+    }
+});
