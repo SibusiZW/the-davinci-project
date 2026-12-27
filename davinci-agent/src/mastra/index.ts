@@ -15,5 +15,5 @@ export const mastra = new Mastra({
     timeout: 300_000,
     drainTimeout: 60_000
   },
-  deployer: new VercelDeployer({ maxDuration: 600 }),
+  deployer: new VercelDeployer({ maxDuration: 300 }),
 })
