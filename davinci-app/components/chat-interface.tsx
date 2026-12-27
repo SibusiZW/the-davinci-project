@@ -147,6 +147,7 @@ export function ChatInterface({ id }: { id: string }) {
             </InputGroup>
       </form>
     </div>
+
     </div>
   )
 }
