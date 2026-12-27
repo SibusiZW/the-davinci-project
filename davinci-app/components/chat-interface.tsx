@@ -4,7 +4,16 @@ import * as React from "react"
 import {
   CheckIcon,
   CopyIcon,
+  ArrowUpIcon,
+  Loader2
 } from "lucide-react"
+
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupTextarea,
+} from "@/components/ui/input-group"
 
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -22,17 +31,18 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { useQuery, useAction, useMutation } from "convex/react";
+import { api } from "@/convex/_generated/api";
 
 const reply = `Install Dialog, then open it from the gear button in \`site-header.tsx\`.
 
-\`\`\`bash
-npx shadcn@latest add dialog
-\`\`\`
+
 
 Wrap the button in a \`DialogTrigger\` and put the settings form in \`DialogContent\`. Focus moves into the dialog when it opens, and **Esc** closes it.`
 
 export function ChatInterface({ id }: { id: string }) {
-  const [copied, setCopied] = React.useState(false)
+  const [copied, setCopied] = React.useState(false);
+  const messages = useQuery(api.messages.fetchMessages, { conversationId: id });
 
   React.useEffect(() => {
     if (!copied) {
@@ -42,41 +52,85 @@ export function ChatInterface({ id }: { id: string }) {
     const timeout = setTimeout(() => setCopied(false), 2000)
     return () => clearTimeout(timeout)
   }, [copied])
+    
+  const [input, setInput] = React.useState("");
+  const [loading, setLoading] = React.useState(false);
+  const createConversation = useMutation(api.conversations.createConversation);
+  const generateAgentResponse = useAction(api.ai.generateAgentResponse);
+  const createMessage = useMutation(api.messages.createMessage);
+
+  async function handleSubmit(e: React.SubmitEvent) {
+    e.preventDefault();
+    setLoading(true);
+    const aiRes = await generateAgentResponse({ prompt: input, threadId: id });
+    await createMessage({ conversationId: id, aiMessage: aiRes, humanMessage: input });
+    setLoading(false);
+    
+  }
 
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-8 py-6 text-sm">
-      <Message align="end">
-        <MessageContent className="gap-2">
-          <Bubble align="end" variant="muted">
-            <BubbleContent>
-              How do I add a settings dialog? It should open from the gear icon
-              in the header.
-            </BubbleContent>
-          </Bubble>
-        </MessageContent>
-      </Message>
-      <Message>
-        <MessageContent className="gap-2">
-          <ReactMarkdown
-            rehypePlugins={[rehypeKatex]}
-            remarkPlugins={[remarkGfm, remarkMath]}
-          >
-            {reply}
-          </ReactMarkdown>
-          <MessageFooter className="px-0">
-            <MessageAction
-              label={copied ? "Copied" : "Copy"}
-              onClick={() => {
-                navigator.clipboard.writeText(reply)
-                setCopied(true)
-              }}
+      
+      {messages?.map((m) => <div key={m._id}>
+        <Message align="end">
+            <MessageContent className="gap-2 mb-4">
+            <Bubble align="end" variant="muted">
+                <BubbleContent>
+                    {m.human}
+                </BubbleContent>
+            </Bubble>
+            </MessageContent>
+        </Message>
+        <Message>
+            <MessageContent className="gap-2 mb-4">
+            <ReactMarkdown
+                rehypePlugins={[rehypeKatex]}
+                remarkPlugins={[remarkGfm, remarkMath]}
             >
-              {copied ? <CheckIcon /> : <CopyIcon />}
-            </MessageAction>
+                {m.ai}
+            </ReactMarkdown>
+            <MessageFooter className="px-0">
+                <MessageAction
+                label={copied ? "Copied" : "Copy"}
+                onClick={() => {
+                    navigator.clipboard.writeText(m.ai)
+                    setCopied(true)
+                }}
+                >
+                {copied ? <CheckIcon /> : <CopyIcon />}
+                </MessageAction>
 
-          </MessageFooter>
-        </MessageContent>
-      </Message>
+            </MessageFooter>
+            </MessageContent>
+        </Message>
+      
+      </div>)}
+
+      <div className="mx-auto w-full max-w-lg py-6">
+        <form onSubmit={handleSubmit}>
+            <InputGroup>
+                <InputGroupTextarea
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    placeholder="Ask me anything..."
+                    className="p-3"
+                />
+                <InputGroupAddon align="block-end">
+                    <InputGroupButton
+                        type="submit"
+                        size="icon-sm"
+                        variant="default"
+                        className="rounded-full"
+                        disabled={input.trim() === "" || loading}
+                        aria-label="Send"
+                    >
+                        {loading ? <Loader2 className="animate-spin"/> : <ArrowUpIcon />}
+                    </InputGroupButton>
+                </InputGroupAddon>
+            </InputGroup>
+      </form>
+    </div>
+
     </div>
   )
 }

@@ -5,7 +5,7 @@ export const createMessage = mutation({
     args: {
         aiMessage: v.string(),
         humanMessage: v.string(),
-        conversationId: v.id("conversations")
+        conversationId: v.string()
     },
     handler: async (ctx, args) => {
         return await ctx.db.insert("messages", {
