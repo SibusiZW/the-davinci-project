@@ -13,19 +13,23 @@ import {
   InputGroupTextarea,
 } from "@/components/ui/input-group"
 import { useState } from "react";
-import { useMutation } from "convex/react";
+import { useAction, useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
 
 export default function PromptInput() {
   const [input, setInput] = useState("")
   const [loading, setLoading] = useState(false);
   const createConversation = useMutation(api.conversations.createConversation);
+  const generateAgentResponse = useAction(api.ai.generateAgentResponse);
+  const createMessage = useMutation(api.messages.createMessage);
 
   async function onSubmit(e: React.SubmitEvent) {
     e.preventDefault();
 
     setLoading(true);
     const conversationId = await createConversation({ title: input });
+    const aiRes = await generateAgentResponse({ prompt: input, threadId: conversationId });
+    await createMessage({ conversationId: conversationId, aiMessage: aiRes, humanMessage: input });
     setLoading(false);
   }
 
