@@ -17,7 +17,7 @@ export const createMessage = mutation({
 });
 
 export const fetchMessages = query({
-    args: { conversationId: v.id("conversations") },
+    args: { conversationId: v.string() },
 
     handler: async (ctx, args) => {
         return await ctx.db.query("messages")

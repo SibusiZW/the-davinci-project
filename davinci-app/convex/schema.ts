@@ -8,7 +8,7 @@ export default defineSchema({
     }).index("by_user_id", ["userId"]),
 
     messages: defineTable({
-        conversationId: v.id("conversations"),
+        conversationId: v.string(),
         ai: v.string(),
         human: v.string()
     }).index("by_conversation_id", ["conversationId"])
