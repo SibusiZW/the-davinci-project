@@ -55,7 +55,6 @@ export function ChatInterface({ id }: { id: string }) {
     
   const [input, setInput] = React.useState("");
   const [loading, setLoading] = React.useState(false);
-  const createConversation = useMutation(api.conversations.createConversation);
   const generateAgentResponse = useAction(api.ai.generateAgentResponse);
   const createMessage = useMutation(api.messages.createMessage);
 
