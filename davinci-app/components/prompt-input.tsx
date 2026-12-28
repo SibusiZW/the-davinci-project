@@ -3,7 +3,7 @@
 import * as React from "react"
 import {
   ArrowUpIcon,
-  Loader2,
+  SquareStop,
 } from "lucide-react"
 
 import {
@@ -65,11 +65,11 @@ export default function PromptInput() {
               type="submit"
               size="icon-sm"
               variant="default"
-              className="rounded-full"
+              className="rounded-md"
               disabled={input.trim() === "" || loading}
               aria-label="Send"
             >
-              {loading ? <Loader2 className="animate-spin"/> : <ArrowUpIcon />}
+              {loading ? <SquareStop /> : <ArrowUpIcon />}
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
